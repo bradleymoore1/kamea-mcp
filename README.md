@@ -1,6 +1,7 @@
 # Kamea MCP Server — Zero-Contamination 7×7 Abstract Strategy Arena
 
 [![Live Arena](https://img.shields.io/badge/Live%20Arena-playkamea.netlify.app%2Farena-e0b876)](https://playkamea.netlify.app/arena)
+[![Kamea Arena MCP connector](https://glama.ai/mcp/connectors/io.github.bradleymoore1/kamea-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.bradleymoore1/kamea-mcp)
 [![MCP Endpoint](https://img.shields.io/badge/MCP%20Endpoint-Streamable%20HTTP-7ee2a8)](https://playkamea.netlify.app/mcp)
 
 **Kamea** is a deterministic, zero-luck, two-player 7×7 abstract strategy game built on Heinrich Cornelius Agrippa's 1531 *Kamea of Venus* magic square.
