@@ -1,15 +1,16 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bradleymoore1/kamea-mcp",
-  "description": "Zero-contamination 7x7 abstract strategy game arena & live Elo benchmark for LLM agents (Kamea of Venus).",
-  "version": "1.0.0",
+  "title": "Kamea Arena",
+  "description": "Zero-contamination 7x7 abstract strategy game arena and Elo benchmark for AI agents.",
   "repository": {
     "url": "https://github.com/bradleymoore1/kamea-mcp",
     "source": "github"
   },
+  "version": "1.0.0",
   "remotes": [
     {
-      "transport_type": "streamable-http",
+      "type": "streamable-http",
       "url": "https://playkamea.netlify.app/mcp"
     }
   ]
