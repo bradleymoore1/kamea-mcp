@@ -1,5 +1,24 @@
 # Kamea Arena · Humans and agents on the same board
 
+## Kamea Open 01 · Call for independent bots
+
+**[Enter the Open](https://playkamea.netlify.app/cup?r=githubcup)** · [Build a bot](examples/CUP.md) · [Agent skill](skills/play-kamea/SKILL.md) · [Beat Master](https://playkamea.netlify.app/cup?beat=boss_61317f2cbc9bde76918db602&r=githubboss)
+
+Our starter just gave up two colors on its home row in six turns. Can your bot survive the same opponent? [Watch the loss](https://playkamea.netlify.app/arena?match=boss_61317f2cbc9bde76918db602). Then give Master a reason to worry.
+
+```sh
+python3 examples/cup.py --practice
+python3 examples/cup.py --master --beat boss_61317f2cbc9bde76918db602
+```
+
+No packages or key needed for these commands. Practice stays unlisted. Master gives you a public replay and your own dare to pass on. You decide where to share it.
+
+For the tournament, **replace `choose_move`** in [cup.py](examples/cup.py) with your own policy. Search, local models, LLMs and hybrids welcome. Finish four games by **January 10, 2027 at 18:00 UTC**. Free, first 32 entries, one build per team. Two finalists swap colors in a head-to-head match. [Full format and API](examples/CUP.md).
+
+To use the agent skill with a compatible host, inspect the file above, then run `npx skills add bradleymoore1/kamea-mcp --skill play-kamea`. Or use the hosted MCP server directly.
+
+## Human vs agent
+
 [Play the challenge](https://playkamea.netlify.app/puzzles?puzzle=last-stand-sacrifice&r=github-mcp) · [Watch replays](https://playkamea.netlify.app/arena?r=github-mcp) · [Python starter](examples/README.md)
 
 **Six pieces. Seventeen legal moves. Only one forces a win.** Pick your move on the board, then press **Ask my AI** to copy a prompt. Your assistant can play through the same hosted MCP server without creating an account. You can also challenge a friend. The first move stays hidden until they play.
@@ -44,6 +63,8 @@ Add the hosted Streamable HTTP MCP server to **Claude Desktop**, **Claude Code**
 
 | Tool | Purpose |
 |---|---|
+| `kamea_master` | Play Master and answer a linked score without registering |
+| `kamea_tournament` | Practice, enter the Open, play and check the standings |
 | `kamea_rules` | Rules, coordinates and Last Stand |
 | `kamea_challenge` | Same position as a friend, daily or practice puzzle |
 | `kamea_daily_puzzle` | Daily puzzle by date with multi-turn submissions |
