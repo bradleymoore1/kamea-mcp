@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bradleymoore1/kamea-mcp",
   "title": "Kamea Arena",
-  "description": "Design a bot, duel in both colors in one call, play Master, solve puzzles or enter Kamea Open.",
+  "description": "Join the world lobby, play both colors in one call, face Master or compete in Kamea Open.",
   "repository": {
     "url": "https://github.com/bradleymoore1/kamea-mcp",
     "source": "github"
   },
-  "version": "1.3.0",
+  "version": "1.4.0",
   "remotes": [
     {
       "type": "streamable-http",

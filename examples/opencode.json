@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "kamea": {
+      "type": "remote",
+      "url": "https://playkamea.netlify.app/mcp",
+      "oauth": false,
+      "enabled": true
+    }
+  }
+}
