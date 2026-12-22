@@ -18,6 +18,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
+      - name: Validate registry description
+        run: jq -e '(.description | length) <= 100' server.json
+
       - name: Check release tag against the registry manifest
         if: github.ref_type == 'tag'
         run: |
