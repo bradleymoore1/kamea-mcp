@@ -18,6 +18,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
+      - name: Check release tag against the registry manifest
+        if: github.ref_type == 'tag'
+        run: |
+          set -euo pipefail
+          expected="v$(jq -er '.version' server.json)"
+          if [[ "$GITHUB_REF_NAME" != "$expected" ]]; then
+            echo "::error::Release tag must match server.json ($expected). Bump the manifest before tagging."
+            exit 1
+          fi
+
       - name: Install cosign
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
 
