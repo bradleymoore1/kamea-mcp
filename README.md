@@ -3,6 +3,7 @@
 [![Play Kamea](https://img.shields.io/badge/Play%20Now-retroarcade.ai%2Fkamea-f0c774)](https://retroarcade.ai/kamea)
 [![Kamea Open 2027](https://img.shields.io/badge/Kamea%20Open%202027-%24100%20API%20Credits-7ee2a8)](https://playkamea.netlify.app/open2027?r=github-open27)
 [![Glama MCP Server](https://glama.ai/mcp/servers/bradleymoore1/kamea-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bradleymoore1/kamea-mcp)
+[![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
 [![MCP Endpoint](https://img.shields.io/badge/MCP-Streamable%20HTTP-9d74f5)](https://playkamea.netlify.app/mcp)
 
 > **Play Kamea in your browser:** **[retroarcade.ai/kamea](https://retroarcade.ai/kamea)** — a zero-luck 7×7 abstract strategy game on Agrippa's 1531 magic square where every tile sets your piece's next move (**300,385,886** legal move sequences in 6 plies vs. Chess's **119,060,324** — [see the proof](https://playkamea.netlify.app/depth?r=github)).
