@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-BASE = "https://playkamea.netlify.app/api/arena"
+BASE = "https://retroarcade.ai/kamea/api/arena"
 
 
 class Arena:
@@ -17,7 +17,7 @@ class Arena:
         self.calls = 0
 
     def call(self, action, **args):
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", "User-Agent": "kamea-starter"}
         if self.key:
             headers["Authorization"] = "Bearer " + self.key
         req = Request(self.url, json.dumps(dict(action=action, **args)).encode(), headers)

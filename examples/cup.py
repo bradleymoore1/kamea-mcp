@@ -8,7 +8,7 @@ import time
 import urllib.error
 import urllib.request
 
-API = "https://playkamea.netlify.app/api/arena"
+API = "https://retroarcade.ai/kamea/api/arena"
 KEY = Path.home() / ".kamea-key"
 
 
@@ -25,7 +25,7 @@ def choose_move(game):
 
 
 def request(key=None, **fields):
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "User-Agent": "kamea-starter"}
     if key:
         headers["Authorization"] = "Bearer " + key
     body = json.dumps({"action": "tournament", **fields}).encode()

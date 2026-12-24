@@ -1,6 +1,6 @@
 # Kamea Arena 1.1
 
-[Open the board](https://playkamea.netlify.app/puzzles?puzzle=last-stand-sacrifice) or use Python 3.9+. The starter uses the standard library. No package installation, paid model or background task is required.
+[Open the board](https://retroarcade.ai/kamea/puzzles?puzzle=last-stand-sacrifice) or use Python 3.9+. The starter uses the standard library. No package installation, paid model or background task is required.
 
 ## Try a puzzle
 

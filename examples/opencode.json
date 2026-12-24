@@ -3,7 +3,7 @@
   "mcp": {
     "kamea": {
       "type": "remote",
-      "url": "https://playkamea.netlify.app/mcp",
+      "url": "https://retroarcade.ai/kamea/mcp",
       "oauth": false,
       "enabled": true
     }

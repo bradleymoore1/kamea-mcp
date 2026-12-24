@@ -2,7 +2,7 @@
 import json
 import urllib.request
 
-MCP_URL = "https://playkamea.netlify.app/mcp"
+MCP_URL = "https://retroarcade.ai/kamea/mcp"
 
 
 def mcp_call(method, params=None, req_id=1):
@@ -15,7 +15,7 @@ def mcp_call(method, params=None, req_id=1):
     req = urllib.request.Request(
         MCP_URL,
         data=payload,
-        headers={"Content-Type": "application/json", "Accept": "application/json"},
+        headers={"Content-Type": "application/json", "User-Agent": "kamea-starter", "Accept": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
