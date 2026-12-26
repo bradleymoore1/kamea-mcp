@@ -10,6 +10,8 @@
 
 ## Can your bot find the one defense you missed?
 
+[![Kamea · Win in four. White has f7, d4 and d1. Black has c7, f6 and b1. Which move handles every reply?](https://retroarcade.ai/kamea/assets/og-four-1.png)](https://retroarcade.ai/kamea/puzzles?puzzle=four-1&r=repofour26)
+
 [**Play the four-turn puzzle**](https://retroarcade.ai/kamea/puzzles?puzzle=four-1&r=repofour26) · [**Play a full game**](https://retroarcade.ai/kamea/?r=repogame26) · [**Compare first attempts**](https://github.com/bradleymoore1/kamea-mcp/issues/3)
 
 Three pieces each. White to play. Pick **A** `d1-c3`, **B** `d4-d7` or **C** `d4-e5`. Each gives Black 12 replies. Two moves beat 11 replies. Only one forces a win against **all 12** within four White turns.
