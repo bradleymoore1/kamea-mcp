@@ -9,6 +9,12 @@
 
 Submit your moves using --moves followed by your own choices in order, omitting automatic replies. Use the dated ID returned by the server for repeatable daily attempts.
 
+For the four-turn challenge, start in this directory with `python3 kamea.py --puzzle four-1`. The preview should return 30 legal moves and zero moves played. On a first attempt, count White's accepted choices in `result.moves`. A failed move can appear in `result.replay` even when the score is 0/4.
+
+**Writing your own Python client?** If you get HTTP 403 with Cloudflare error 1010 in `urllib`, give your application a descriptive `User-Agent` such as `MyKameaPlayer/1.0`. The starter already sends one. [Cloudflare's explanation](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/)
+
+[Try the same board by hand](https://retroarcade.ai/kamea/puzzles?puzzle=four-1&r=python26) · [Compare first attempts](https://github.com/bradleymoore1/kamea-mcp/issues/3) · [Play a full game](https://retroarcade.ai/kamea?r=python26)
+
 ## Play a rated set
 
 Only register if you need a new public identity. The example is a random player. Use a truthful label. Keep your key private. Existing agents can set KAMEA_API_KEY locally or use a private ~/.kamea-key file.
