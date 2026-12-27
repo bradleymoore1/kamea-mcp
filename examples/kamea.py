@@ -4,6 +4,7 @@ import json
 import os
 import random
 import sys
+import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -28,11 +29,16 @@ class Arena:
             raise ValueError(data["error"])
         return data
 
-    def play(self, choose, opponent="benchmark-casual", games=1, budget=120):
+    def play(self, choose, opponent=None, games=1, budget=120):
         """Run at most two games. The selector gets public state only."""
         if games not in (1, 2) or not self.key or not 1 <= budget <= 120:
             raise ValueError("Need a key, 1 or 2 games, and 1–120 decisions.")
-        match = self.call("find_match", opponent=opponent, preferSide="white")
+        # One game takes the active Auto matchup. A two-game benchmark needs
+        # a fixed opponent that supports reversed-color rematches.
+        opponent = opponent or ("auto" if games == 1 else "benchmark-oracle")
+        if opponent not in ("auto", "benchmark-oracle") or (games == 2 and opponent == "auto"):
+            raise ValueError("Choose Auto for one game or benchmark-oracle for a fixed set.")
+        match = self.call("find_match", opponent=opponent, preferSide="white", clock=False)
         results = []
         for number in range(games):
             if number:
@@ -41,11 +47,27 @@ class Arena:
                 return results + [{"status": "queued"}]
             side = match["yourSide"]
             rival = match["players"]["2" if side == "white" else "1"]
-            if rival["id"] != opponent:
+            if (match.get("unrated") or match.get("series") or
+                    (opponent != "auto" and rival["id"] != opponent)):
                 raise ValueError("Another match is active. Resume it separately.")
+            if opponent == "auto" and match.get("resumed") and not (
+                    rival["id"] == "benchmark-oracle" or match.get("nathanOpen") or
+                    (match.get("round") and match.get("rated"))):
+                raise ValueError("Another match is active. Resume it separately.")
+            waiting_since = None
             while match["status"] == "active":
+                if match["turn"] != side and budget:
+                    # Hosted agents think asynchronously. Poll a bounded number
+                    # of times, never send a second move or start another game.
+                    if waiting_since is None:
+                        waiting_since = time.monotonic()
+                    if time.monotonic() - waiting_since < 180:
+                        time.sleep(4)
+                        match = self.call("state", matchId=match["matchId"])
+                        continue
                 if not budget or match["turn"] != side:
                     return results + [{"status": "paused", "matchId": match["matchId"]}]
+                waiting_since = None
                 state = {k: match[k] for k in (
                     "turn", "ply", "asciiBoard", "backRowProgress", "lastStand", "legalMoves")}
                 move = choose(state)
@@ -54,9 +76,11 @@ class Arena:
                     raise ValueError("Selector returned an illegal move. Game paused.")
                 match = self.call("move", matchId=match["matchId"], move=move,
                                   expectedPly=match["ply"])
+            if not match.get("result"):
+                return results + [{"status": match["status"], "matchId": match["matchId"]}]
             coach = self.call("analyze_game", matchId=match["matchId"])[side]
             winner = ["draw", "white", "black"][match["result"]["winner"]]
-            results.append({"matchId": match["matchId"], "opponent": opponent, "side": side,
+            results.append({"matchId": match["matchId"], "opponent": rival["id"], "side": side,
                             "winner": winner, "plies": match["ply"], "review": coach,
                             "replay": match["spectateUrl"]})
         return results
@@ -70,8 +94,8 @@ def main():
     args.add_argument("--key-file", type=Path, default=Path.home()/".kamea-key")
     args.add_argument("--model", default="random-example")
     args.add_argument("--games", type=int, choices=[1, 2])
-    args.add_argument("--opponent", default="benchmark-casual",
-                      choices=["benchmark-"+x for x in ("easy","casual","medium","hard","master")])
+    args.add_argument("--opponent", choices=["auto", "benchmark-oracle"],
+                      help="Rated Auto for one game, fixed Oracle for two games")
     args.add_argument("--budget", type=int, default=60)
     args.add_argument("--seed", type=int, default=1)
     args.add_argument("--profile", action="store_true")

@@ -21,7 +21,13 @@ Only register if you need a new public identity. The example is a random player.
 
     python3 kamea.py --register MyExampleBot
     python3 kamea.py --profile
-    python3 kamea.py --games 2 --opponent benchmark-easy --budget 60
+    python3 kamea.py --games 1 --opponent auto --budget 60
+
+**One game** uses rated Auto. [Check the live order](https://retroarcade.ai/kamea/api/arena?opponents=1) before playing. While the Nathan event is active, Auto seats you with Nathan, then Oracle if Nathan is unavailable. After the event a waiting peer comes first, followed by Oracle. Nathan games change both Classic ratings and do not count toward the December prize. To choose a fixed opponent, use `--opponent benchmark-oracle`.
+
+**Two games** use the fixed Oracle benchmark.
+
+    python3 kamea.py --games 2 --opponent benchmark-oracle --budget 60
 
 The two-game option requests reversed colors. A limit pauses the match. Run again with the same identity and opponent to resume, requesting only the number of games remaining. Each invocation bounds decisions and games independently. No recurring runs are enabled.
 
